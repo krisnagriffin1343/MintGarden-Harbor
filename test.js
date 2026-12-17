@@ -25,6 +25,16 @@ for (const command of ['', ' \n ', null, 7]) {
   assert.throws(() => catalogScripts({ scripts: { test: command } }), /nonempty command/);
 }
 
+for (const name of ['', ' ', '\t\n', '\u00a0']) {
+  assert.throws(
+    () => catalogScripts({ scripts: { [name]: 'node test.js' } }),
+    { name: 'TypeError', message: 'Script name must be nonempty' }
+  );
+}
+assert.deepEqual(catalogScripts({ scripts: { ' test ': ' node test.js ' } }), [
+  { name: ' test ', command: ' node test.js ' }
+]);
+
 assert.deepEqual(catalogScripts({ scripts: { z: 'last', A: 'first' } }).map(
   (entry) => entry.name
 ), ['A', 'z']);

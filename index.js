@@ -13,6 +13,9 @@ function catalogScripts(manifest) {
   }
 
   return Object.keys(scripts).sort().map((name) => {
+    if (!name.trim()) {
+      throw new TypeError('Script name must be nonempty');
+    }
     const command = scripts[name];
     if (typeof command !== 'string' || !command.trim()) {
       throw new TypeError(`Script ${JSON.stringify(name)} must have a nonempty command`);
